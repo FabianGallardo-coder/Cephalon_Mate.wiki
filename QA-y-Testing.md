@@ -78,7 +78,22 @@ pwsh scripts/qa_ollama.ps1 -Modelo qwen2.5:3b
 | `opcional` | Puede aparecer o no (tolerancia varianza 3B) |
 | `prohibido` | NO debe aparecer (anti-alucinación) |
 
-**Resultado**: 5/5 ✅ (también con Suda)
+**Resultado**: 5/5 ✅ (también con Suda) — verificado 3 ejecuciones seguidas sin fallos.
+
+### Estabilidad del E2E
+
+Para que el resultado no dependa de la varianza del modelo (3B), la app apoya la
+citación en dos frentes:
+
+| Mecanismo | Efecto |
+|-----------|--------|
+| `options.temperature = 0.2` solo cuando el mensaje lleva `[DATOS VERIFICADOS]` | Nombres completos (`Accelerated Blast`, nunca `Accel Blst`) y ningún `%` inventado. En charla normal se mantiene la temperatura del Modelfile (0.6–0.8). |
+| `[REGLAS DE RESPUESTA]` idénticas en TUI, `--ask` y GUI | "Copia los nombres COMO ESTÁN, sin abreviar" y "no asignes ninguna probabilidad que no aparezca literalmente en los datos". |
+
+Antes de aplicarlo, 1 de cada 4 ejecuciones fallaba por nombres recortados o
+probabilidades fabricadas. El contrato está cubierto por los tests
+`brain::chat::tests::request_carries_temperature_when_set` y
+`request_omits_options_when_none`.
 
 ---
 
