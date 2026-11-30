@@ -292,7 +292,7 @@ git commit -m "ci: add scheduled daily QA gate at 03:00 UTC"
 
 | Issue | Prioridad | Estado |
 |-------|-----------|--------|
-| Fuente "JetBrains Mono" no encontrada en GUI | Alta | Fallback a monospace del sistema |
+| ~~Fuente "JetBrains Mono" no encontrada en GUI~~ | Alta | **Resuelto** — fuentes del sistema cargadas desde disco con fallback a las embebidas en egui |
 | `audio_volume` / `mute` no implementados | Media | Pendiente |
 | Spinner "pensando" no emite `SpinnerTick` | Media | Pendiente |
 | RAG (`buscar_guia`) stub | Baja | Fase 2 |
